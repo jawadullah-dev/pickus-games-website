@@ -13,8 +13,6 @@ import {
 
 const container = "mx-auto w-[min(1180px,calc(100%-32px))]";
 const eyebrow = "text-xs font-black uppercase tracking-[0.22em] text-brand-500";
-const heading =
-  "text-balance text-4xl font-black leading-[0.95] tracking-[-0.07em] text-brand-950 sm:text-6xl lg:text-7xl xl:text-8xl";
 const sectionHeading =
   "text-balance text-4xl font-black leading-none tracking-[-0.06em] text-brand-950 sm:text-5xl lg:text-6xl";
 const lead = "text-base leading-8 text-slate-600 sm:text-lg";
@@ -163,16 +161,20 @@ export default function Home() {
           >
             <div className="grid gap-4 divide-white/15 sm:grid-cols-3 sm:divide-x">
               {[
-                ["20+", "Team Members"],
-                ["11", "Featured Games"],
-                ["Global", "Players"],
-              ].map(([value, label]) => (
-                <div className="px-4 py-3 text-center" key={label}>
+                { value: 20, suffix: "+", label: "Team Members" },
+                { value: 11, suffix: "", label: "Featured Games" },
+                { value: null, suffix: "", label: "Players", display: "Global" },
+              ].map((stat) => (
+                <div className="px-4 py-3 text-center" key={stat.label}>
                   <strong className="block text-3xl font-black tracking-[-0.04em]">
-                    {value}
+                    {stat.value === null ? (
+                      stat.display
+                    ) : (
+                      <CountUp value={stat.value} suffix={stat.suffix} />
+                    )}
                   </strong>
                   <span className="mt-1 block text-xs font-black uppercase tracking-[0.14em] text-slate-300">
-                    {label}
+                    {stat.label}
                   </span>
                 </div>
               ))}
